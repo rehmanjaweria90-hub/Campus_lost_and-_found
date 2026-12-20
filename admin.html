@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinator Panel — Campus Find</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏷️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+
+  <div class="page-loader" id="pageLoader"><div class="loader-tag"></div></div>
+  <div id="navbarRoot"></div>
+
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Staff only</span>
+      <h1>Coordinator panel</h1>
+      <p>Moderate every report on the board — resolve, reopen, or remove any item, regardless of who posted it.</p>
+    </div>
+  </header>
+
+  <!-- Passcode gate -->
+  <main class="wrap" id="gateArea" style="max-width:420px; padding:60px 24px 100px;">
+    <div class="form-card">
+      <h3 style="margin-bottom:6px;">Enter coordinator passcode</h3>
+      <p class="hint" style="margin-bottom:18px;">This isn't bank-grade security — it just keeps casual visitors out of the moderation tools. See README.md to change the passcode.</p>
+      <div class="field">
+        <input type="password" id="passcodeInput" placeholder="Passcode">
+        <div class="err-msg" id="errPasscode" style="display:none;">Incorrect passcode.</div>
+      </div>
+      <button class="btn btn-primary btn-block" id="unlockBtn">Unlock panel</button>
+    </div>
+  </main>
+
+  <!-- Moderation panel (hidden until unlocked) -->
+  <main class="wrap" id="panelArea" style="display:none; padding:36px 24px 100px;">
+    <div class="dash-stats" id="adminStats"></div>
+    <div class="toolbar" style="position:static; padding:0 0 20px;">
+      <div class="chip-group" id="adminChips">
+        <button class="chip active" data-status="all">All</button>
+        <button class="chip" data-status="open">Open</button>
+        <button class="chip" data-status="resolved">Resolved</button>
+      </div>
+    </div>
+    <div class="items-grid" id="adminGrid"></div>
+    <div class="empty-state" id="adminEmpty" style="display:none;"></div>
+  </main>
+
+  <div id="footerRoot"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
